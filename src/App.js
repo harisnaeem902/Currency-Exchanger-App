@@ -456,7 +456,9 @@ function App() {
     fontFamily: "'Segoe UI', Roboto, sans-serif",
     padding: '90px 20px 20px',
     boxSizing: 'border-box',
-    position: 'relative'
+    position: 'relative',
+    overflowX: 'hidden',
+    width: '100%'
   };
 
   const brandBarStyle = {
@@ -562,8 +564,15 @@ function App() {
   };
 
   return (
-    <div style={pageWrapperStyle}>
+    <div className="fx-page" style={pageWrapperStyle}>
       <style>{`
+        * { box-sizing: border-box; }
+        html, body, #root {
+          margin: 0;
+          overflow-x: hidden;
+          min-height: 100%;
+          background: rgb(13, 10, 48);
+        }
         @keyframes fxFadeIn {
           from { opacity: 0; transform: translateY(6px); }
           to { opacity: 1; transform: translateY(0); }
@@ -578,6 +587,19 @@ function App() {
         .fx-brand:hover .fx-brand-icon {
           transform: rotate(-12deg);
         }
+
+        @media (max-width: 480px) {
+          .fx-page { padding: 64px 12px 24px !important; align-items: flex-start !important; }
+          .fx-brand { top: 12px !important; left: 12px !important; gap: 8px !important; }
+          .fx-brand-name { font-size: 13px !important; }
+          .fx-brand-sub { display: none !important; }
+          .fx-tagline { font-size: 11px !important; padding: 5px 12px !important; }
+          .fx-card { padding: 18px !important; }
+          .fx-io { flex-direction: column !important; align-items: stretch !important; gap: 10px !important; padding: 14px !important; }
+          .fx-label-group, .fx-select-group { width: 100% !important; align-items: stretch !important; }
+          .fx-select-group { align-items: stretch !important; }
+          .fx-amount-input { font-size: 19px !important; }
+        }
       `}</style>
 
       <div className="fx-brand" style={brandBarStyle}>
@@ -585,10 +607,10 @@ function App() {
           💱
         </span>
         <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.1 }}>
-          <span style={{ color: '#ffffff', fontWeight: '700', fontSize: '15px', letterSpacing: '0.3px' }}>
+          <span className="fx-brand-name" style={{ color: '#ffffff', fontWeight: '700', fontSize: '15px', letterSpacing: '0.3px' }}>
             Currency Exchanger
           </span>
-          <span style={{ color: 'rgba(255,255,255,0.4)', fontSize: '10px', letterSpacing: '0.5px' }}>
+          <span className="fx-brand-sub" style={{ color: 'rgba(255,255,255,0.4)', fontSize: '10px', letterSpacing: '0.5px' }}>
             by KALLUE IT
           </span>
         </div>
@@ -597,6 +619,7 @@ function App() {
       <div style={{ width: '100%', maxWidth: '560px' }}>
         <div style={{ textAlign: 'center', marginBottom: '22px' }}>
           <div
+            className="fx-tagline"
             style={{
               display: 'inline-block',
               color: 'rgba(255,255,255,0.55)',
@@ -605,7 +628,8 @@ function App() {
               padding: '6px 16px',
               borderRadius: '999px',
               border: '1px solid rgba(255,255,255,0.12)',
-              background: 'rgba(255,255,255,0.04)'
+              background: 'rgba(255,255,255,0.04)',
+              maxWidth: '100%'
             }}
           >
             Fast &amp; reliable exchange rates, worldwide
@@ -613,18 +637,19 @@ function App() {
         </div>
       <div className="fx-card" style={glassCardStyle}>
 
-        <div style={ioSectionStyle}>
-          <div style={labelGroupStyle}>
+        <div className="fx-io" style={ioSectionStyle}>
+          <div className="fx-label-group" style={labelGroupStyle}>
             <span style={labelTitleStyle}>From</span>
             <input
               type="text"
               value={amountFrom}
+              className="fx-amount-input"
               style={textInputStyle}
               onChange={handleInputChange}
               placeholder="0"
             />
           </div>
-          <div style={selectGroupStyle}>
+          <div className="fx-select-group" style={selectGroupStyle}>
             <CurrencyPicker label="Currency Type" value={fromCurrency} onChange={setFromCurrency} />
           </div>
         </div>
@@ -633,18 +658,19 @@ function App() {
           ⇅
         </button>
 
-        <div style={ioSectionStyle}>
-          <div style={labelGroupStyle}>
+        <div className="fx-io" style={ioSectionStyle}>
+          <div className="fx-label-group" style={labelGroupStyle}>
             <span style={labelTitleStyle}>To</span>
             <input
               type="text"
               value={amountTo}
+              className="fx-amount-input"
               style={textInputStyle}
               readOnly
               placeholder="0"
             />
           </div>
-          <div style={selectGroupStyle}>
+          <div className="fx-select-group" style={selectGroupStyle}>
             <CurrencyPicker label="Currency Type" value={toCurrency} onChange={setToCurrency} />
           </div>
         </div>
