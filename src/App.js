@@ -432,8 +432,34 @@ function App() {
     );
   };
 
+  const sanitizeAmountInput = (raw) => {
+    if (!raw) return '';
+
+    let val = raw;
+    let suffix = '';
+
+    // Preserve a single trailing k/m/b shortcut (e.g. "2.5m"), strip it before
+    // filtering so it isn't caught by the digits-only pass below.
+    const lastChar = val.slice(-1).toLowerCase();
+    if (['k', 'm', 'b'].includes(lastChar)) {
+      suffix = lastChar;
+      val = val.slice(0, -1);
+    }
+
+    // Strip anything that isn't a digit or a decimal point.
+    val = val.replace(/[^0-9.]/g, '');
+
+    // Collapse to at most one decimal point.
+    const firstDot = val.indexOf('.');
+    if (firstDot !== -1) {
+      val = val.slice(0, firstDot + 1) + val.slice(firstDot + 1).replace(/\./g, '');
+    }
+
+    return val + suffix;
+  };
+
   const handleInputChange = (e) => {
-    const val = e.target.value;
+    const val = sanitizeAmountInput(e.target.value);
     setAmountFrom(val);
     if (val === '' || parseSmartAmount(val) === 0) {
       setAmountTo('0');
@@ -642,6 +668,7 @@ function App() {
             <span style={labelTitleStyle}>From</span>
             <input
               type="text"
+              inputMode="decimal"
               value={amountFrom}
               className="fx-amount-input"
               style={textInputStyle}
